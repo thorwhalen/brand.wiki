@@ -3,6 +3,9 @@ A few lists of available names
 ## C1-V-C2-V-C3-V (cvcvcv, same vowel) 
 
 ```python
+from brand.base import *
+from brand.base import _get_name_generator
+
 def try_some_cvcvcvs(
     store: StoreType = DFLT_ROOT_DIR,
     name_generator: Union[Callable, str, Iterable] = all_cvcvcv,
