@@ -15,7 +15,8 @@ def try_some_cvcvcvs(
 
     name_generator = _get_name_generator(name_generator)
     store = get_store(store)
-    names = sorted(set(filter(filt, name_generator())) - already_checked_names(store))
+    _already_checked = set(already_checked_names(store))
+    names = sorted(filter(lambda name: name not in _already_checked and filt(name), name_generator()))
     print(f"{len(names)} names will be checked...")
     print("--------------------------------------------------------------------------")
     process_names(names, store, same_line_print=same_line_print)
